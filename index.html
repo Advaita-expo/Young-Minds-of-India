@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Young Minds of India 🦚</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #acb416 0%, #764ba2 100%);
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 25px 25px, rgba(255,255,255,0.1) 2px, transparent 0),
+                radial-gradient(circle at 75px 75px, rgba(255,255,255,0.1) 2px, transparent 0);
+            background-size: 100px 100px;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.open {
+            max-height: 500px;
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="scroll-smooth" style="background: linear-gradient(120deg, #FF9933 0%, #fff 33%, #138808 66%, #1976D2 100%);">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center space-x-2">
+                        <!-- Logo Image -->
+                        <img src="logo.png" alt="Young Minds of India Logo" class="w-16 h-16 rounded-full shadow-lg" style="object-fit:cover;" />
+                        <span class="font-bold text-xl text-gray-800">Young Minds of India</span>
+                    </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-indigo-600 transition-colors">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-indigo-600 transition-colors">About</a>
+                    <a href="#purpose" class="text-gray-700 hover:text-indigo-600 transition-colors">Purpose</a>
+                    <a href="#vision" class="text-gray-700 hover:text-indigo-600 transition-colors">Vision</a>
+                    <a href="#values" class="text-gray-700 hover:text-indigo-600 transition-colors">Values</a>
+                    <a href="#faq" class="text-gray-700 hover:text-indigo-600 transition-colors">FAQ</a>
+                    <a href="#join" class="text-gray-700 hover:text-indigo-600 transition-colors">Join Us</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">About</a>
+                <a href="#purpose" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Purpose</a>
+                <a href="#vision" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Vision</a>
+                <a href="#values" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Values</a>
+                <a href="#faq" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">FAQ</a>
+                <a href="#join" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">Join Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center text-white relative overflow-hidden" style="background: linear-gradient((120deg, #FF9933 0%, #383333 33%, #138808 66%, #1976D2 100%);">
+    <!-- Indian Tricolor Gradient Background -->
+    <div class="absolute inset-0 -z-10" style="background: linear-gradient(120deg, #FF9933 0%, #bd2a2a 33%, #138808 66%, #1976D2 100%);"></div>
+        
+        <div class="max-w-4xl mx-auto text-center px-4 relative z-10">
+            <div class="mb-8">
+                <!-- Professional Peacock SVG -->
+                <div class="mb-6 flex justify-center">
+                    <!-- ...graphic removed... -->
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white slide-in-left">
+                    Young Minds of India 🦚
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-white opacity-90 slide-in-right">
+                    Namaskaram! Empowering India's youth through collaboration, learning, and meaningful discussions.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-6 text-white card-hover">
+                    <div class="flex items-center justify-center mb-2">
+                        <svg class="w-8 h-8 mr-2" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 10 Q30 30, 30 50 Q30 70, 50 90 Q70 70, 70 50 Q70 30, 50 10 Z"/>
+                            <circle cx="50" cy="45" r="8" fill="rgba(255,255,255,0.9)"/>
+                        </svg>
+                        <div class="text-3xl font-bold text-white">54%</div>
+                    </div>
+                    <div class="text-sm text-white">Population under 25</div>
+                </div>
+                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-6 text-white card-hover">
+                    <div class="flex items-center justify-center mb-2">
+                        <svg class="w-8 h-8 mr-2" viewBox="0 0 100 100" fill="currentColor">
+                            <rect x="20" y="30" width="60" height="40" rx="5"/>
+                            <circle cx="35" cy="45" r="6" fill="rgba(255,255,255,0.9)"/>
+                            <circle cx="65" cy="45" r="6" fill="rgba(255,255,255,0.9)"/>
+                        </svg>
+                        <div class="text-3xl font-bold text-white">65%</div>
+                    </div>
+                    <div class="text-sm text-white">Population under 35</div>
+                </div>
+                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-6 text-white card-hover">
+                    <div class="flex items-center justify-center mb-2">
+                        <svg class="w-8 h-8 mr-2" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 15 L60 35 L80 35 L65 50 L70 70 L50 60 L30 70 L35 50 L20 35 L40 35 Z"/>
+                        </svg>
+                        <div class="text-3xl font-bold text-white">2021</div>
+                    </div>
+                    <div class="text-sm text-white">Founded</div>
+                </div>
+            </div>
+            
+            <button onclick="scrollToSection('about')" class="bg-white text-indigo-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors shadow-lg">
+                Discover Our Mission
+            </button>
+            <a href="https://discord.gg/MgG6M7JX" target="_blank" rel="noopener" class="mt-6 inline-block bg-[#5865F2] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#4752C4] transition-colors shadow-lg">
+                Join Our Discord Server
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">About Our Community</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Founded on July 25, 2021, by ambitious Indian students who envisioned a powerful platform for youth empowerment and national service.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">The Power of Youth</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Youth is one of the biggest assets of a country. It moves the country forward. Today, India is one of the youngest nations in the world, giving us the edge of demographic dividend over other countries.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        We are all aware of this fact, but that doesn't mean we are able to utilize its full potential. We need to educate ourselves, become aware of important issues, unite, and make ourselves better by learning skills and acquiring knowledge.
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-indigo-600" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M50 10 Q30 20, 20 40 Q20 60, 40 70 L40 85 Q40 90, 50 90 Q60 90, 60 85 L60 70 Q80 60, 80 40 Q70 20, 50 10 Z"/>
+                                <circle cx="50" cy="40" r="8" fill="white"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-800">Collaborative Learning</div>
+                            <div class="text-gray-600 text-sm">Growing together through shared knowledge</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg card-hover">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-4">Our Origin Story</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-indigo-500 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                    <rect x="20" y="25" width="60" height="50" rx="5"/>
+                                    <rect x="30" y="35" width="40" height="2"/>
+                                    <rect x="30" y="45" width="40" height="2"/>
+                                    <rect x="30" y="55" width="25" height="2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-800">July 25, 2021</div>
+                                <div class="text-gray-600 text-sm">Community founded by ambitious Indian students</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-indigo-500 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                    <path d="M20 30 Q20 20, 30 20 L70 20 Q80 20, 80 30 L80 70 Q80 80, 70 80 L30 80 Q20 80, 20 70 Z"/>
+                                    <circle cx="35" cy="40" r="3"/>
+                                    <circle cx="50" cy="40" r="3"/>
+                                    <circle cx="65" cy="40" r="3"/>
+                                    <rect x="30" y="55" width="40" height="3" rx="1"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-800">Discord Platform</div>
+                                <div class="text-gray-600 text-sm">Originally started as a Discord server</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-indigo-500 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                    <rect x="30" y="20" width="40" height="60" rx="5"/>
+                                    <rect x="35" y="30" width="30" height="3"/>
+                                    <rect x="35" y="40" width="30" height="3"/>
+                                    <rect x="35" y="50" width="30" height="3"/>
+                                    <circle cx="50" cy="65" r="5"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-800">National Service</div>
+                                <div class="text-gray-600 text-sm">Serving the nation through youth unity</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purpose Section -->
+    <section id="purpose" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Purpose</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Connecting India's youth through an open platform for discussion, collaboration, and collective growth.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center card-hover bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M20 40 Q20 30, 30 30 L70 30 Q80 30, 80 40 L80 60 Q80 70, 70 70 L30 70 Q20 70, 20 60 Z"/>
+                            <circle cx="35" cy="45" r="3"/>
+                            <circle cx="50" cy="45" r="3"/>
+                            <circle cx="65" cy="45" r="3"/>
+                            <path d="M30 55 Q40 60, 50 55 Q60 60, 70 55" stroke="white" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Open Discussion</h3>
+                    <p class="text-gray-600">
+                        Discuss and debate important topics and issues for solutions and awareness in a supportive environment.
+                    </p>
+                </div>
+                
+                <div class="text-center card-hover bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" viewBox="0 0 100 100" fill="currentColor">
+                            <circle cx="35" cy="35" r="15"/>
+                            <circle cx="65" cy="35" r="15"/>
+                            <path d="M35 50 Q50 65, 65 50" stroke="currentColor" stroke-width="8" fill="none"/>
+                            <circle cx="35" cy="65" r="10"/>
+                            <circle cx="65" cy="65" r="10"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Collaboration</h3>
+                    <p class="text-gray-600">
+                        We don't need competition between us, we need collaboration to grow in our lives and serve the nation.
+                    </p>
+                </div>
+                
+                <div class="text-center card-hover bg-gradient-to-br from-purple-50 to-violet-50 p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 15 Q35 25, 35 40 Q35 55, 50 65 Q65 55, 65 40 Q65 25, 50 15 Z"/>
+                            <circle cx="50" cy="40" r="8" fill="white"/>
+                            <path d="M30 70 L70 70 Q75 70, 75 75 L75 80 Q75 85, 70 85 L30 85 Q25 85, 25 80 L25 75 Q25 70, 30 70 Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Active Learning</h3>
+                    <p class="text-gray-600">
+                        Think, discuss, investigate, and create. Learn during the process with passionate individuals.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-8 text-white">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h3 class="text-2xl font-bold mb-4">Our Vision for India's Future</h3>
+                    <p class="text-lg mb-6 opacity-90">
+                        A place where intellectuals and passionate individuals can do a lot of things together, learn collectively, and envision a great future for the Nation. We provide learners a place to get guidance, fulfill their curiosities, and develop skillful mindsets.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <span class="bg-white/20 px-4 py-2 rounded-full text-sm">Knowledge Sharing</span>
+                        <span class="bg-white/20 px-4 py-2 rounded-full text-sm">Skill Development</span>
+                        <span class="bg-white/20 px-4 py-2 rounded-full text-sm">Social Awareness</span>
+                        <span class="bg-white/20 px-4 py-2 rounded-full text-sm">National Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="py-20 bg-gradient-to-br from-orange-50 to-red-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Vision</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Empowering India's youth with knowledge, pride, and patriotism for a stronger nation
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Building Aware Citizens</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Our vision is to help the youth in their growth, make them aware of important issues, expand their knowledge about our national interests, heritage, history, culture and develop a sense of Pride, Patriotism, and Commitment to the Nation.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        There is a lot of misinformation and unawareness among the youth because of excess inauthentic information which is conveyed through one-way mediums, where there can be no debate and talk on actual facts and data. This place is meant to solve that problem.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-6">What We Focus On</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                    <rect x="20" y="30" width="60" height="40" rx="5"/>
+                                    <rect x="30" y="20" width="40" height="10" rx="2"/>
+                                    <rect x="35" y="40" width="30" height="3"/>
+                                    <rect x="35" y="50" width="30" height="3"/>
+                                    <rect x="35" y="60" width="20" height="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-800">National Heritage & History</div>
+                                <div class="text-gray-600 text-sm">Understanding our rich cultural legacy</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                    <rect x="40" y="20" width="20" height="60" rx="2"/>
+                                    <rect x="20" y="30" width="60" height="20" rx="2"/>
+                                    <rect x="30" y="40" width="40" height="3"/>
+                                    <rect x="30" y="45" width="40" height="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-800">Pride & Patriotism</div>
+                                <div class="text-gray-600 text-sm">Developing commitment to the nation</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                    <circle cx="50" cy="50" r="25" stroke="white" stroke-width="3" fill="none"/>
+                                    <circle cx="50" cy="50" r="8"/>
+                                    <path d="M50 25 L55 35 L50 30 L45 35 Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium text-gray-800">Fact-Based Discussions</div>
+                                <div class="text-gray-600 text-sm">Combating misinformation with truth</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Multi-Cultural Unity</h3>
+                <p class="text-gray-600 text-center mb-8 leading-relaxed max-w-4xl mx-auto">
+                    We want to make this community multi-cultural where people with different backgrounds, societies, regions, languages & cultures meet and interact in a positive environment and exchange ideas, experiences and thoughts so that the youth gets exposed to the diversity of our Nation, which is amazing.
+                </p>
+                <div class="text-center">
+                    <div class="inline-flex items-center bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-full font-semibold">
+                        <svg class="w-5 h-5 mr-2" viewBox="0 0 100 100" fill="currentColor">
+                            <circle cx="50" cy="50" r="30" stroke="white" stroke-width="4" fill="none"/>
+                            <circle cx="50" cy="50" r="5"/>
+                            <path d="M50 20 L55 35 L50 30 L45 35 Z"/>
+                        </svg>
+                        What the country needs is what we want and aim for
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values & Etiquettes Section -->
+    <section id="values" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Values & Community Standards</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Building a safe, positive environment where ethical behavior and growth mindset thrive
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 mb-16">
+                <!-- Values -->
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M50 10 L60 30 L80 30 L65 45 L70 65 L50 55 L30 65 L35 45 L20 30 L40 30 Z"/>
+                                <circle cx="50" cy="45" r="8" fill="white"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-800">Our Values</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        We are people with integrity, virtuous character, respectful and kind behaviour. The environment is safe and positive, we take criticisms and suggestions very seriously and take action immediately if it is genuine.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700">Growth mindset and determination</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700">Open-minded and eager to learn</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700">Supportive and kind to all members</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-green-500">✓</span>
+                            <span class="text-gray-700">Humble and respectful behavior</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Etiquettes -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M50 10 Q30 20, 30 40 L30 60 Q30 80, 50 90 Q70 80, 70 60 L70 40 Q70 20, 50 10 Z"/>
+                                <rect x="40" y="35" width="20" height="30" rx="3" fill="white"/>
+                                <circle cx="50" cy="45" r="3" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-800">Community Standards</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        We are strict with people who don't abide by the rules and have unethical behaviour or activities. Immediate actions are taken on any unethical activity so that the decency of the place is maintained.
+                    </p>
+                    <div class="bg-white rounded-lg p-4 mb-4">
+                        <div class="text-sm text-gray-600">
+                            <strong class="text-gray-800">Our Approach:</strong> We have gradually moved from too much merciful approach to one last warning, and in some cases, zero tolerance. Ethical and moral people will always abide by the rules.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- What We Admire -->
+            <div class="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-2xl p-8 text-white text-center">
+                <h3 class="text-2xl font-bold mb-6">We Admire People Who Are</h3>
+                <div class="grid md:grid-cols-5 gap-4">
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <svg class="w-8 h-8 mx-auto mb-2 text-white" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 20 Q30 30, 30 50 Q30 70, 50 80 Q70 70, 70 50 Q70 30, 50 20 Z"/>
+                            <circle cx="45" cy="45" r="3" fill="rgba(255,255,255,0.8)"/>
+                            <circle cx="55" cy="45" r="3" fill="rgba(255,255,255,0.8)"/>
+                            <path d="M40 60 Q50 70, 60 60" stroke="rgba(255,255,255,0.8)" stroke-width="2" fill="none"/>
+                        </svg>
+                        <div class="font-semibold">Kind</div>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <svg class="w-8 h-8 mx-auto mb-2 text-white" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 15 Q35 25, 35 40 Q35 55, 50 65 Q65 55, 65 40 Q65 25, 50 15 Z"/>
+                            <circle cx="50" cy="40" r="8" fill="rgba(255,255,255,0.9)"/>
+                            <path d="M45 37 L48 40 L55 33" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                        <div class="font-semibold">Understanding</div>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <svg class="w-8 h-8 mx-auto mb-2 text-white" viewBox="0 0 100 100" fill="currentColor">
+                            <circle cx="35" cy="35" r="12"/>
+                            <circle cx="65" cy="35" r="12"/>
+                            <path d="M35 50 Q50 65, 65 50" stroke="currentColor" stroke-width="6" fill="none"/>
+                            <path d="M25 65 Q35 75, 45 65" stroke="currentColor" stroke-width="4" fill="none"/>
+                            <path d="M55 65 Q65 75, 75 65" stroke="currentColor" stroke-width="4" fill="none"/>
+                        </svg>
+                        <div class="font-semibold">Supportive</div>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <svg class="w-8 h-8 mx-auto mb-2 text-white" viewBox="0 0 100 100" fill="currentColor">
+                            <circle cx="50" cy="50" r="25" stroke="rgba(255,255,255,0.8)" stroke-width="3" fill="none"/>
+                            <circle cx="50" cy="50" r="8"/>
+                            <path d="M50 25 L55 35 L50 30 L45 35 Z"/>
+                            <path d="M75 50 L65 45 L70 50 L65 55 Z"/>
+                        </svg>
+                        <div class="font-semibold">Critical</div>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4">
+                        <svg class="w-8 h-8 mx-auto mb-2 text-white" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 15 L60 35 L80 35 L65 50 L70 70 L50 60 L30 70 L35 50 L20 35 L40 35 Z"/>
+                            <circle cx="50" cy="45" r="6" fill="rgba(255,255,255,0.9)"/>
+                        </svg>
+                        <div class="font-semibold">Open-minded</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Community Support -->
+            <div class="mt-16 grid md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-4">Community Support</h4>
+                    <p class="text-gray-600 mb-4">
+                        We are very humble and respectful to people who have any kind of personal problems and are ready to help them in any way possible. We are supportive and kind.
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-8 h-8 text-indigo-500" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 20 Q30 30, 30 50 Q30 70, 50 80 Q70 70, 70 50 Q70 30, 50 20 Z"/>
+                            <circle cx="45" cy="45" r="3" fill="white"/>
+                            <circle cx="55" cy="45" r="3" fill="white"/>
+                            <path d="M40 60 Q50 70, 60 60" stroke="white" stroke-width="2" fill="none"/>
+                            <path d="M25 40 Q35 50, 45 40" stroke="currentColor" stroke-width="3" fill="none"/>
+                            <path d="M55 40 Q65 50, 75 40" stroke="currentColor" stroke-width="3" fill="none"/>
+                        </svg>
+                        <span class="text-gray-700">Always here to help our members</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-2xl p-8">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-4">Continuous Improvement</h4>
+                    <p class="text-gray-600 mb-4">
+                        There are feedback surveys done periodically to get the remarks of members and work upon the negatives for the betterment of the community.
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-8 h-8 text-indigo-500" viewBox="0 0 100 100" fill="currentColor">
+                            <rect x="20" y="30" width="60" height="40" rx="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <rect x="30" y="40" width="15" height="20" rx="2"/>
+                            <rect x="50" y="35" width="15" height="25" rx="2"/>
+                            <rect x="70" y="45" width="15" height="15" rx="2"/>
+                        </svg>
+                        <span class="text-gray-700">Regular feedback & improvements</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600">
+                    Everything you need to know about joining our community
+                </p>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden faq-item">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFAQ(1)">
+                        <h3 class="text-lg font-semibold text-gray-800 pr-4">
+                            Are only Indians allowed in the community? What if I am not an Indian by birth but interested in the country and its affairs?
+                        </h3>
+                        <svg id="faq-icon-1" class="w-6 h-6 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="faq-answer-1" class="faq-answer">
+                        <div class="px-6 pb-6">
+                            <p class="text-gray-600 leading-relaxed">
+                                There is no restriction or discrimination of any kind against non-Indians. You are welcome to be a part of this community without being an Indian, but you may not be able to understand many things because of Language and Cultural barriers, so that may be a problem. However, we also have a separate channel for people who know English but not Indian Languages.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden faq-item">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFAQ(2)">
+                        <h3 class="text-lg font-semibold text-gray-800 pr-4">
+                            Is there any price we have to pay for joining the community?
+                        </h3>
+                        <svg id="faq-icon-2" class="w-6 h-6 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="faq-answer-2" class="faq-answer">
+                        <div class="px-6 pb-6">
+                            <p class="text-gray-600 leading-relaxed">
+                                Yes, and it's a big one - your time. But we will make sure it is worth it.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden faq-item">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFAQ(3)">
+                        <h3 class="text-lg font-semibold text-gray-800 pr-4">
+                            Will my suggestions be taken into consideration?
+                        </h3>
+                        <svg id="faq-icon-3" class="w-6 h-6 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="faq-answer-3" class="faq-answer">
+                        <div class="px-6 pb-6">
+                            <p class="text-gray-600 leading-relaxed">
+                                We evaluate every suggestion and accept all kinds of suggestions, but only those will be implemented which are genuine, needed, and can improve something.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden faq-item">
+                    <button class="w-full p-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFAQ(4)">
+                        <h3 class="text-lg font-semibold text-gray-800 pr-4">
+                            How is this community running if there are no fees taken?
+                        </h3>
+                        <svg id="faq-icon-4" class="w-6 h-6 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="faq-answer-4" class="faq-answer">
+                        <div class="px-6 pb-6">
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                It is run by dedicated people who want to give service without any monetary benefits. However, something we get in return is experience, network, and the best thing, people's love and the happiness by doing service for Nation.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                The officials are basically volunteers who are a part of this community for a long time and are dedicated to making it grow. We will be having options of donation for anyone who wants to support us monetarily because at some point in time we will need it to expand, but that money will completely be used for community development and not personal benefit.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed">
+                                We are known for honesty, transparency, kindness, and supportiveness.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+    <!-- Social Media Embeds -->
+    <section class="max-w-4xl mx-auto my-16 px-4">
+        <h2 class="text-2xl font-bold mb-6 text-center">Follow Us on Instagram</h2>
+        <div class="flex justify-center mb-10">
+            <iframe src="https://www.instagram.com/youngmindsofindia/embed" width="400" height="480" frameborder="0" scrolling="no" allowtransparency="true" style="border-radius: 12px;"></iframe>
+        </div>
+        <h2 class="text-2xl font-bold mb-6 text-center">Watch Our YouTube Videos</h2>
+        <div class="flex flex-wrap justify-center gap-8">
+            <iframe width="360" height="215" src="https://www.youtube.com/embed/vMAIMqOWbcc" title="YouTube video" frameborder="0" allowfullscreen style="border-radius: 12px;"></iframe>
+            <iframe width="360" height="215" src="https://www.youtube.com/embed/VsU7GCG01Fo" title="YouTube video" frameborder="0" allowfullscreen style="border-radius: 12px;"></iframe>
+            <iframe width="360" height="215" src="https://www.youtube.com/embed/JRGGCzHeSZA" title="YouTube video" frameborder="0" allowfullscreen style="border-radius: 12px;"></iframe>
+        </div>
+    </section>
+
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section id="join" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">Join Our Community</h2>
+            <p class="text-xl text-gray-600 mb-12">
+                Be part of India's youth movement. Connect, learn, and grow with like-minded individuals who are passionate about making a difference.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg card-hover">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">What You'll Get</h3>
+                    <ul class="text-left space-y-3 text-gray-600">
+                        <li class="flex items-center space-x-3">
+                            <span class="text-green-500">✓</span>
+                            <span>Access to meaningful discussions on important topics</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-green-500">✓</span>
+                            <span>Networking with passionate young minds</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-green-500">✓</span>
+                            <span>Collaborative learning opportunities</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <span class="text-green-500">✓</span>
+                            <span>Guidance and mentorship from peers</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg card-hover">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Ready to Start?</h3>
+                    <p class="text-gray-600 mb-6">
+                        Join thousands of young Indians who are already part of this amazing community. Together, we can harness the power of youth for a better India.
+                    </p>
+                    <button onclick="showJoinModal()" class="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                        Join the Community
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-gray-500 text-sm">
+                    🦚 Empowering India's youth since July 25, 2021
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-8 h-8 text-white" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 10 C65 15, 80 25, 85 45 C90 65, 85 80, 70 90 C55 95, 45 95, 30 90 C15 80, 10 65, 15 45 C20 25, 35 15, 50 10 Z" opacity="0.8"/>
+                        </svg>
+                        <span class="font-bold text-xl">Young Minds of India</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Connecting India's youth for collaborative growth, meaningful discussions, and national service.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#purpose" class="hover:text-white transition-colors">Purpose</a></li>
+                        <li><a href="#vision" class="hover:text-white transition-colors">Vision</a></li>
+                        <li><a href="#values" class="hover:text-white transition-colors">Values</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#join" class="hover:text-white transition-colors">Join Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Connect With Us</h4>
+                    <p class="text-gray-400 mb-4">
+                        Originally founded as a Discord community, we continue to grow and evolve.
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        Founded: July 25, 2021
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Young Minds of India. Empowering youth, building the future. 🇮🇳</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Join Modal -->
+    <div id="joinModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+            <div class="text-center mb-6">
+                <svg class="w-16 h-16 mx-auto mb-4 text-indigo-600" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M50 10 C65 15, 80 25, 85 45 C90 65, 85 80, 70 90 C55 95, 45 95, 30 90 C15 80, 10 65, 15 45 C20 25, 35 15, 50 10 Z" opacity="0.8"/>
+                    <circle cx="50" cy="50" r="12" fill="currentColor"/>
+                    <path d="M42 47 Q50 42 58 47 Q50 52 42 47" fill="white"/>
+                </svg>
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Join Our Community</h3>
+                <p class="text-gray-600">Connect with like-minded young Indians</p>
+            </div>
+            
+            <div class="space-y-4 mb-6">
+                <button class="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-indigo-700 transition-colors">
+                    Join Discord Server
+                </button>
+                <button class="w-full bg-gray-100 text-gray-800 py-3 px-6 rounded-lg font-semibold hover:bg-gray-200 transition-colors">
+                    Learn More First
+                </button>
+            </div>
+            
+            <button onclick="hideJoinModal()" class="w-full text-gray-500 hover:text-gray-700 transition-colors">
+                Maybe Later
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Modal functions
+        function showJoinModal() {
+            document.getElementById('joinModal').classList.remove('hidden');
+        }
+
+        function hideJoinModal() {
+            document.getElementById('joinModal').classList.add('hidden');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('joinModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideJoinModal();
+            }
+        });
+
+        // FAQ Toggle Function
+        function toggleFAQ(faqNumber) {
+            const answer = document.getElementById(`faq-answer-${faqNumber}`);
+            const icon = document.getElementById(`faq-icon-${faqNumber}`);
+            
+            if (answer.classList.contains('open')) {
+                answer.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer').forEach(item => {
+                    item.classList.remove('open');
+                });
+                document.querySelectorAll('[id^="faq-icon-"]').forEach(item => {
+                    item.style.transform = 'rotate(0deg)';
+                });
+                
+                // Open clicked FAQ
+                answer.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9745f86070464728',t:'MTc1NjA3MTIyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
